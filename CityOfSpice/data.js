@@ -1,11 +1,9 @@
-/* City of Spice printed menu, two photographed pages supplied 2026-11-16.
-   Customer-friendly descriptions are drafts, not verified ingredient or allergen declarations.
-   Printed 112 rows plus one custom curry builder; crossed-out Chef Special Fried Rice excluded. */
+/* City of Spice menu from the two-page PDF supplied 2026-11-28. */
 globalThis.SEED_MENU = [
   {
     "id": "printed-20261116-001",
     "name": "Chole Bhature (2 pcs)",
-    "price": 13.99,
+    "price": 14.99,
     "category": "Vegetarian Appetizers",
     "description": "Spiced chickpea curry served with two fluffy bhature breads.",
     "emoji": "🥗",
@@ -19,7 +17,7 @@ globalThis.SEED_MENU = [
   {
     "id": "printed-20261116-002",
     "name": "Paneer 65",
-    "price": 12.99,
+    "price": 13.99,
     "category": "Vegetarian Appetizers",
     "description": "Crispy paneer pieces with aromatic South Indian spices.",
     "emoji": "🥗",
@@ -34,7 +32,7 @@ globalThis.SEED_MENU = [
   {
     "id": "printed-20261116-003",
     "name": "Gobhi Manchurian",
-    "price": 12.99,
+    "price": 13.99,
     "category": "Vegetarian Appetizers",
     "description": "Cauliflower in a savory Indo-Chinese Manchurian-style sauce.",
     "emoji": "🥗",
@@ -49,7 +47,7 @@ globalThis.SEED_MENU = [
   {
     "id": "printed-20261116-004",
     "name": "Gobi 65",
-    "price": 12.99,
+    "price": 13.99,
     "category": "Vegetarian Appetizers",
     "description": "Crispy cauliflower with South Indian spices.",
     "emoji": "🥗",
@@ -65,7 +63,7 @@ globalThis.SEED_MENU = [
   {
     "id": "printed-20261116-005",
     "name": "Chilli Paneer",
-    "price": 12.99,
+    "price": 14.99,
     "category": "Vegetarian Appetizers",
     "description": "Paneer tossed with peppers in a spicy Indo-Chinese-style sauce.",
     "emoji": "🥗",
@@ -80,7 +78,7 @@ globalThis.SEED_MENU = [
   {
     "id": "printed-20261116-006",
     "name": "Mix Veg Pakora",
-    "price": 10.99,
+    "price": 12.99,
     "category": "Vegetarian Appetizers",
     "description": "Mixed vegetables fried in a seasoned chickpea-flour batter.",
     "emoji": "🥗",
@@ -95,7 +93,7 @@ globalThis.SEED_MENU = [
   {
     "id": "printed-20261116-007",
     "name": "Pav Bhaji",
-    "price": 10.99,
+    "price": 12.99,
     "category": "Vegetarian Appetizers",
     "description": "Mashed vegetable curry with toasted pav, onions, and lemon.",
     "emoji": "🥗",
@@ -107,25 +105,9 @@ globalThis.SEED_MENU = [
     "detailDescription": "Pav Bhaji is a popular Indian street food consisting of a flavorful and spiced vegetable mash (bhaji) served with buttery, soft bread rolls (pav). The bhaji is made by cooking mixed vegetables like potatoes, cauliflower, peas, and bell peppers, which are mashed and simmered with onions, tomatoes, ginger-garlic paste, and a special blend of spices called pav bhaji masala. The dish is garnished with butter, chopped coriander, and a squeeze of lemon juice, adding richness and tanginess. Pav is lightly toasted with butter until golden and served alongside the bhaji for dipping."
   },
   {
-    "id": "printed-20261116-008",
-    "name": "Chilli Idli",
-    "price": 10.99,
-    "category": "Vegetarian Appetizers",
-    "description": "Fried idli bites tossed in an Indo-Chinese chilli sauce.",
-    "emoji": "🥗",
-    "tags": [
-      "spicy",
-      "vegan",
-      "vegetarian"
-    ],
-    "available": true,
-    "image": "images/chilli-idli.jpg",
-    "detailDescription": "Idlis are soft, steamed South Indian rice cakes. For this dish, they’re cut into bite-sized pieces and fried until the edges turn crisp. The pieces are tossed with onions and bell peppers in a tangy Indo-Chinese chili sauce."
-  },
-  {
     "id": "printed-20261116-009",
     "name": "Onion Pakora",
-    "price": 9.99,
+    "price": 11.99,
     "category": "Vegetarian Appetizers",
     "description": "Crisp onion fritters in a seasoned chickpea-flour batter.",
     "emoji": "🥗",
@@ -139,8 +121,8 @@ globalThis.SEED_MENU = [
   },
   {
     "id": "printed-20261116-010",
-    "name": "Papdi Chaat",
-    "price": 9.99,
+    "name": "Papdi Chaat (Ask for vegan)",
+    "price": 10.99,
     "category": "Vegetarian Appetizers",
     "description": "Crisp wafers with potatoes, chickpeas, yogurt, and tamarind chutney.",
     "emoji": "🥗",
@@ -154,7 +136,7 @@ globalThis.SEED_MENU = [
   {
     "id": "printed-20261116-011",
     "name": "Dahi Puri (8 pcs)",
-    "price": 9.99,
+    "price": 10.99,
     "category": "Vegetarian Appetizers",
     "description": "Eight crisp puris filled with chaat toppings and yogurt.",
     "emoji": "🥗",
@@ -167,8 +149,8 @@ globalThis.SEED_MENU = [
   },
   {
     "id": "printed-20261116-012",
-    "name": "Samosa Chaat",
-    "price": 9.99,
+    "name": "Samosa Chaat (Ask for vegan)",
+    "price": 10.99,
     "category": "Vegetarian Appetizers",
     "description": "Crumbled samosa layered with tangy chaat toppings.",
     "emoji": "🥗",
@@ -182,7 +164,7 @@ globalThis.SEED_MENU = [
   {
     "id": "printed-20261116-013",
     "name": "Idly (3 pcs)",
-    "price": 8.99,
+    "price": 10.99,
     "category": "Vegetarian Appetizers",
     "description": "Three steamed South Indian rice-and-lentil cakes.",
     "emoji": "🥗",
@@ -197,7 +179,7 @@ globalThis.SEED_MENU = [
   {
     "id": "printed-20261116-014",
     "name": "Pani Puri (8 pcs)",
-    "price": 8.99,
+    "price": 9.99,
     "category": "Vegetarian Appetizers",
     "description": "Eight hollow crispy puris served with tangy spiced water.",
     "emoji": "🥗",
@@ -212,42 +194,17 @@ globalThis.SEED_MENU = [
   {
     "id": "printed-20261116-015",
     "name": "Samosa (2 pcs)",
-    "price": 5.99,
+    "price": 6.99,
     "category": "Vegetarian Appetizers",
     "description": "Two golden pastries filled with spiced potatoes and peas.",
     "emoji": "🥗",
     "tags": [
-      "vegetarian"
+      "vegetarian",
+      "vegan"
     ],
     "available": true,
     "image": "images/samosa.jpg",
     "detailDescription": "Samosa is a classic and widely loved Indian snack consisting of a triangular or conical pastry filled with a spiced mixture, usually made of mashed potatoes, peas, and aromatic spices like cumin, coriander, and garam masala. The pastry is made from all-purpose flour (maida) and is either deep-fried or baked to golden, crispy perfection. Samosas are typically served hot with accompaniments like tamarind chutney, mint chutney, or tomato ketchup, making them a favorite tea-time treat or party appetizer."
-  },
-  {
-    "id": "printed-20261116-016",
-    "name": "Chicken Tikka Dosa",
-    "price": 18.99,
-    "category": "Dosas",
-    "description": "Crispy South Indian dosa with chicken tikka filling.",
-    "emoji": "🥞",
-    "tags": [],
-    "available": true,
-    "image": "images/dosa.jpg",
-    "detailDescription": "A thin, crisp South Indian crepe wrapped around seasoned chicken tikka. The golden dosa gives way to a savory chicken filling."
-  },
-  {
-    "id": "printed-20261116-017",
-    "name": "Paneer Tikka Dosa",
-    "price": 18.99,
-    "category": "Dosas",
-    "description": "Crispy dosa with paneer tikka filling.",
-    "emoji": "🥞",
-    "tags": [
-      "vegetarian"
-    ],
-    "available": true,
-    "image": "images/dosa.jpg",
-    "detailDescription": "A crisp South Indian crepe folded around paneer tikka. The soft pieces of seasoned Indian cheese give the thin dosa a hearty filling."
   },
   {
     "id": "printed-20261116-018",
@@ -266,7 +223,7 @@ globalThis.SEED_MENU = [
   {
     "id": "printed-20261116-019",
     "name": "Spring Masala Dosa",
-    "price": 15.99,
+    "price": 16.99,
     "category": "Dosas",
     "description": "Crisp dosa with an Indo-Chinese-style vegetable filling.",
     "emoji": "🥞",
@@ -307,18 +264,6 @@ globalThis.SEED_MENU = [
     "detailDescription": "A golden dosa dusted with podi, a South Indian ground seasoning. The podi adds a savory kick to the crisp crepe."
   },
   {
-    "id": "printed-20261116-022",
-    "name": "Egg Masala Dosa",
-    "price": 15.99,
-    "category": "Dosas",
-    "description": "Dosa with egg and a savory masala filling.",
-    "emoji": "🥞",
-    "tags": [],
-    "available": true,
-    "image": "images/dosa.jpg",
-    "detailDescription": "A crisp dosa with egg and savory masala inside. The egg adds a soft, hearty layer to the thin South Indian crepe."
-  },
-  {
     "id": "printed-20261116-023",
     "name": "Andhra Masala Dosa",
     "price": 15.99,
@@ -336,7 +281,7 @@ globalThis.SEED_MENU = [
   {
     "id": "printed-20261116-024",
     "name": "Mysore Masala Dosa",
-    "price": 14.99,
+    "price": 15.99,
     "category": "Dosas",
     "description": "Crisp dosa with Mysore chutney and spiced potatoes.",
     "emoji": "🥞",
@@ -364,7 +309,7 @@ globalThis.SEED_MENU = [
   {
     "id": "printed-20261116-026",
     "name": "Masala Dosa",
-    "price": 13.99,
+    "price": 15.99,
     "category": "Dosas",
     "description": "Crisp dosa filled with spiced potatoes.",
     "emoji": "🥞",
@@ -404,7 +349,7 @@ globalThis.SEED_MENU = [
   {
     "id": "printed-20261116-029",
     "name": "Lamb Seekh Kabab",
-    "price": 17.99,
+    "price": 18.99,
     "category": "Non-Vegetarian Appetizers",
     "description": "Spiced minced lamb skewers grilled until tender.",
     "emoji": "🍢",
@@ -414,21 +359,9 @@ globalThis.SEED_MENU = [
     "detailDescription": "Lamb Seekh Kabab is a delicious and aromatic dish made from minced lamb mixed with spices, herbs, and sometimes onion and garlic. The mixture is then shaped onto skewers and grilled or baked until perfectly cooked. The kababs are juicy on the inside and crispy on the outside, packed with rich flavors."
   },
   {
-    "id": "printed-20261116-030",
-    "name": "Beef Tikka Kabab",
-    "price": 17.99,
-    "category": "Non-Vegetarian Appetizers",
-    "description": "Seasoned beef tikka pieces cooked kabab-style.",
-    "emoji": "🍢",
-    "tags": [],
-    "available": true,
-    "image": "images/beef-tikka-kabab.jpg",
-    "detailDescription": "Beef Tikka Kabab is a flavorful and juicy dish made with marinated beef chunks that are skewered and grilled or baked to perfection. The marinade is typically a mix of yogurt, spices, and herbs, giving the beef a tender texture and a smoky, spicy flavor. It’s a popular dish in Indian and Pakistani cuisine and can be served with naan, rice, or a refreshing yogurt dip."
-  },
-  {
     "id": "printed-20261116-031",
     "name": "Chicken Seekh Kabab",
-    "price": 16.99,
+    "price": 17.99,
     "category": "Non-Vegetarian Appetizers",
     "description": "Seasoned minced chicken kabab skewers.",
     "emoji": "🍢",
@@ -440,7 +373,7 @@ globalThis.SEED_MENU = [
   {
     "id": "printed-20261116-032",
     "name": "Tandoori Chicken",
-    "price": 16.99,
+    "price": 17.99,
     "category": "Non-Vegetarian Appetizers",
     "description": "Marinated chicken roasted with tandoori spices.",
     "emoji": "🍢",
@@ -452,7 +385,7 @@ globalThis.SEED_MENU = [
   {
     "id": "printed-20261116-033",
     "name": "Apollo Shrimp",
-    "price": 15.99,
+    "price": 16.99,
     "category": "Non-Vegetarian Appetizers",
     "description": "Stir-fried shrimp with chilli, garlic, and curry leaves.",
     "emoji": "🍢",
@@ -464,7 +397,7 @@ globalThis.SEED_MENU = [
   {
     "id": "printed-20261116-034",
     "name": "Shrimp Manchurian",
-    "price": 15.99,
+    "price": 16.99,
     "category": "Non-Vegetarian Appetizers",
     "description": "Shrimp tossed in Indo-Chinese-style Manchurian sauce.",
     "emoji": "🍢",
@@ -476,7 +409,7 @@ globalThis.SEED_MENU = [
   {
     "id": "printed-20261116-035",
     "name": "Chilli Shrimp",
-    "price": 15.99,
+    "price": 16.99,
     "category": "Non-Vegetarian Appetizers",
     "description": "Shrimp tossed in a chili-forward Indo-Chinese-style sauce.",
     "emoji": "🍢",
@@ -502,7 +435,7 @@ globalThis.SEED_MENU = [
   {
     "id": "printed-20261116-037",
     "name": "Chicken Tikka",
-    "price": 14.99,
+    "price": 15.99,
     "category": "Non-Vegetarian Appetizers",
     "description": "Marinated and grilled chicken tikka pieces.",
     "emoji": "🍢",
@@ -514,7 +447,7 @@ globalThis.SEED_MENU = [
   {
     "id": "printed-20261116-038",
     "name": "Chicken Malai Boti",
-    "price": 14.99,
+    "price": 15.99,
     "category": "Non-Vegetarian Appetizers",
     "description": "Tender grilled chicken pieces with creamy, mild seasoning.",
     "emoji": "🍢",
@@ -526,7 +459,7 @@ globalThis.SEED_MENU = [
   {
     "id": "printed-20261116-039",
     "name": "Apollo Fish",
-    "price": 14.99,
+    "price": 15.99,
     "category": "Non-Vegetarian Appetizers",
     "description": "Lightly fried fish with curry leaves, green chillies, and garlic.",
     "emoji": "🍢",
@@ -538,7 +471,7 @@ globalThis.SEED_MENU = [
   {
     "id": "printed-20261116-040",
     "name": "Fish Manchurian",
-    "price": 14.99,
+    "price": 15.99,
     "category": "Non-Vegetarian Appetizers",
     "description": "Fish tossed with Indo-Chinese Manchurian-style sauce.",
     "emoji": "🍢",
@@ -550,7 +483,7 @@ globalThis.SEED_MENU = [
   {
     "id": "printed-20261116-041",
     "name": "Chilli Fish",
-    "price": 14.99,
+    "price": 15.99,
     "category": "Non-Vegetarian Appetizers",
     "description": "Fish in a spicy Indo-Chinese-style sauce.",
     "emoji": "🍢",
@@ -564,7 +497,7 @@ globalThis.SEED_MENU = [
   {
     "id": "printed-20261116-042",
     "name": "Chicken 65",
-    "price": 12.99,
+    "price": 14.99,
     "category": "Non-Vegetarian Appetizers",
     "description": "South Indian-style spiced chicken appetizer.",
     "emoji": "🍢",
@@ -578,7 +511,7 @@ globalThis.SEED_MENU = [
   {
     "id": "printed-20261116-043",
     "name": "Chilli Chicken",
-    "price": 12.99,
+    "price": 14.99,
     "category": "Non-Vegetarian Appetizers",
     "description": "Chicken in a spicy Indo-Chinese-style sauce.",
     "emoji": "🍢",
@@ -592,7 +525,7 @@ globalThis.SEED_MENU = [
   {
     "id": "printed-20261116-044",
     "name": "Chicken 555 (Spicy)",
-    "price": 12.99,
+    "price": 14.99,
     "category": "Non-Vegetarian Appetizers",
     "description": "Thin chicken strips sautéed with curry leaves, green chillies, and garlic.",
     "emoji": "🍢",
@@ -683,7 +616,8 @@ globalThis.SEED_MENU = [
     "description": "Two thin, soft whole-wheat chapatis.",
     "emoji": "🫓",
     "tags": [
-      "vegetarian"
+      "vegetarian",
+      "vegan"
     ],
     "available": true,
     "image": "images/roti-chapati.jpg",
@@ -774,21 +708,9 @@ globalThis.SEED_MENU = [
     "detailDescription": "Plain Naan is the classic Indian flatbread, soft, fluffy, and slightly crispy on the edges. Made from all-purpose flour, it is simple yet delicious, and pairs well with a variety of curries and stews."
   },
   {
-    "id": "printed-20261116-057",
-    "name": "Beef Wrap",
-    "price": 14.99,
-    "category": "Wraps",
-    "description": "Seasoned beef wrapped in flatbread.",
-    "emoji": "🌯",
-    "tags": [],
-    "available": true,
-    "image": "images/wraps.jpg",
-    "detailDescription": "Seasoned beef folded into a soft flatbread. The wrap makes the savory filling easy to eat by hand."
-  },
-  {
     "id": "printed-20261116-058",
     "name": "Chicken Wrap",
-    "price": 12.99,
+    "price": 14.99,
     "category": "Wraps",
     "description": "Chicken tikka wrapped in soft flatbread.",
     "emoji": "🌯",
@@ -800,7 +722,7 @@ globalThis.SEED_MENU = [
   {
     "id": "printed-20261116-059",
     "name": "Paneer Wrap",
-    "price": 12.99,
+    "price": 13.99,
     "category": "Wraps",
     "description": "Paneer tikka wrapped in soft flatbread.",
     "emoji": "🌯",
@@ -812,21 +734,9 @@ globalThis.SEED_MENU = [
     "detailDescription": "Seasoned paneer tikka is folded into soft flatbread for a hearty handheld meal."
   },
   {
-    "id": "printed-20261116-060",
-    "name": "Malai Boti Wrap",
-    "price": 12.99,
-    "category": "Wraps",
-    "description": "Creamy marinated chicken pieces wrapped in flatbread.",
-    "emoji": "🌯",
-    "tags": [],
-    "available": true,
-    "image": "images/wraps.jpg",
-    "detailDescription": "Creamy, mildly seasoned chicken pieces rolled in flatbread. The soft bread wraps around the tender malai boti filling."
-  },
-  {
     "id": "printed-20261116-061",
     "name": "Shrimp Noodles",
-    "price": 15.99,
+    "price": 16.99,
     "category": "Indo-Chinese Rice & Noodles",
     "description": "Stir-fried noodles with shrimp, Indo-Chinese style.",
     "emoji": "🍜",
@@ -838,7 +748,7 @@ globalThis.SEED_MENU = [
   {
     "id": "printed-20261116-062",
     "name": "Shrimp Fried Rice",
-    "price": 15.99,
+    "price": 16.99,
     "category": "Indo-Chinese Rice & Noodles",
     "description": "Wok-fried rice with shrimp and vegetables.",
     "emoji": "🍜",
@@ -850,7 +760,7 @@ globalThis.SEED_MENU = [
   {
     "id": "printed-20261116-063",
     "name": "Chicken Noodles",
-    "price": 14.99,
+    "price": 15.99,
     "category": "Indo-Chinese Rice & Noodles",
     "description": "Stir-fried noodles with chicken.",
     "emoji": "🍜",
@@ -862,7 +772,7 @@ globalThis.SEED_MENU = [
   {
     "id": "printed-20261116-064",
     "name": "Chicken Fried Rice",
-    "price": 14.99,
+    "price": 15.99,
     "category": "Indo-Chinese Rice & Noodles",
     "description": "Wok-fried rice with chicken and mixed vegetables.",
     "emoji": "🍜",
@@ -874,7 +784,7 @@ globalThis.SEED_MENU = [
   {
     "id": "printed-20261116-065",
     "name": "Egg Noodles",
-    "price": 13.99,
+    "price": 14.99,
     "category": "Indo-Chinese Rice & Noodles",
     "description": "Egg noodles stir-fried with savory seasoning.",
     "emoji": "🍜",
@@ -886,7 +796,7 @@ globalThis.SEED_MENU = [
   {
     "id": "printed-20261116-066",
     "name": "Egg Fried Rice",
-    "price": 13.99,
+    "price": 14.99,
     "category": "Indo-Chinese Rice & Noodles",
     "description": "Wok-fried rice with scrambled egg and vegetables.",
     "emoji": "🍜",
@@ -898,7 +808,7 @@ globalThis.SEED_MENU = [
   {
     "id": "printed-20261116-067",
     "name": "Vegetable Noodles",
-    "price": 13.99,
+    "price": 14.99,
     "category": "Indo-Chinese Rice & Noodles",
     "description": "Stir-fried noodles with vegetables.",
     "emoji": "🍜",
@@ -912,7 +822,7 @@ globalThis.SEED_MENU = [
   {
     "id": "printed-20261116-068",
     "name": "Vegetable Fried Rice",
-    "price": 12.99,
+    "price": 13.99,
     "category": "Indo-Chinese Rice & Noodles",
     "description": "Fried rice with vegetables.",
     "emoji": "🍜",
@@ -924,23 +834,9 @@ globalThis.SEED_MENU = [
     "detailDescription": "Veg Fried Rice is a vegetarian stir-fried rice dish made with a variety of vegetables, such as carrots, peas, bell peppers, and onions, along with garlic, soy sauce, and seasonings. It’s a simple and healthy dish, often served as a side or main course."
   },
   {
-    "id": "printed-20261116-069",
-    "name": "Lemon Rice",
-    "price": 12.99,
-    "category": "Indo-Chinese Rice & Noodles",
-    "description": "South Indian-style rice seasoned with lemon.",
-    "emoji": "🍜",
-    "tags": [
-      "vegetarian"
-    ],
-    "available": true,
-    "image": "images/lemon-rice.jpg",
-    "detailDescription": "South Indian-style rice seasoned with lemon. The citrus gives the spiced grains a bright, tangy finish."
-  },
-  {
     "id": "printed-20261116-070",
     "name": "Mixed Vegetable Coconut Korma",
-    "price": 15.99,
+    "price": 16.99,
     "category": "Vegan Curries",
     "description": "Mixed vegetables cooked in a gently spiced coconut-based korma.",
     "emoji": "🥘",
@@ -955,7 +851,7 @@ globalThis.SEED_MENU = [
   {
     "id": "printed-20261116-071",
     "name": "Dal Makhani (Ask for Vegan Option)",
-    "price": 14.99,
+    "price": 15.99,
     "category": "Vegan Curries",
     "description": "Slow-cooked black lentils and kidney beans. Ask about the vegan preparation.",
     "emoji": "🥘",
@@ -967,39 +863,9 @@ globalThis.SEED_MENU = [
     "detailDescription": "Black lentils and kidney beans are cooked until tender with aromatic spices. Ask City of Spice staff about the coconut-cream preparation."
   },
   {
-    "id": "printed-20261116-072",
-    "name": "Baingan Bharta",
-    "price": 15.99,
-    "category": "Vegan Curries",
-    "description": "Fire-roasted eggplant mashed and simmered with onions and tomatoes.",
-    "emoji": "🥘",
-    "tags": [
-      "vegetarian",
-      "vegan"
-    ],
-    "available": true,
-    "image": "images/baingan-bharta.jpg",
-    "detailDescription": "Fire-roasted eggplant is mashed and slow-cooked with onions, tomatoes, garlic, ginger, and aromatic spices for a smoky finish."
-  },
-  {
-    "id": "printed-20261116-073",
-    "name": "Baghaar-e-Baingan",
-    "price": 14.99,
-    "category": "Vegan Curries",
-    "description": "Baby eggplants in a tangy peanut, sesame, and tamarind gravy.",
-    "emoji": "🥘",
-    "tags": [
-      "vegetarian",
-      "vegan"
-    ],
-    "available": true,
-    "image": "images/baghaar-e-baingan.jpg",
-    "detailDescription": "Baby eggplants are simmered in a Hyderabadi gravy made with peanuts, sesame seeds, coconut, and tamarind. The sauce is tangy and nutty."
-  },
-  {
     "id": "printed-20261116-074",
     "name": "Bhindi Masala (Okra)",
-    "price": 14.99,
+    "price": 15.99,
     "category": "Vegan Curries",
     "description": "Okra stir-fried with onions, tomatoes, and spices.",
     "emoji": "🥘",
@@ -1014,7 +880,7 @@ globalThis.SEED_MENU = [
   {
     "id": "printed-20261116-075",
     "name": "Daal Tadka",
-    "price": 14.99,
+    "price": 15.99,
     "category": "Vegan Curries",
     "description": "Creamy yellow lentils finished with a hot spice tempering.",
     "emoji": "🥘",
@@ -1029,7 +895,7 @@ globalThis.SEED_MENU = [
   {
     "id": "printed-20261116-076",
     "name": "Aloo Gobi",
-    "price": 14.99,
+    "price": 15.99,
     "category": "Vegan Curries",
     "description": "Potatoes and cauliflower cooked with Indian spices.",
     "emoji": "🥘",
@@ -1044,7 +910,7 @@ globalThis.SEED_MENU = [
   {
     "id": "printed-20261116-077",
     "name": "Aloo Palak",
-    "price": 14.99,
+    "price": 15.99,
     "category": "Vegan Curries",
     "description": "Tender potatoes simmered in a spiced spinach gravy.",
     "emoji": "🥘",
@@ -1059,7 +925,7 @@ globalThis.SEED_MENU = [
   {
     "id": "printed-20261116-078",
     "name": "Chana Masala",
-    "price": 14.99,
+    "price": 15.99,
     "category": "Vegan Curries",
     "description": "Chickpeas simmered in a tangy tomato and onion gravy.",
     "emoji": "🥘",
@@ -1074,7 +940,7 @@ globalThis.SEED_MENU = [
   {
     "id": "printed-20261116-079",
     "name": "Chana Saag",
-    "price": 14.99,
+    "price": 15.99,
     "category": "Vegan Curries",
     "description": "Chickpeas simmered in a spinach curry.",
     "emoji": "🥘",
@@ -1103,7 +969,7 @@ globalThis.SEED_MENU = [
   {
     "id": "printed-20261116-081",
     "name": "Mixed Vegetable Tikka Masala",
-    "price": 15.99,
+    "price": 16.99,
     "category": "Vegetarian Curries",
     "description": "Roasted vegetables in a creamy tomato masala.",
     "emoji": "🍛",
@@ -1117,7 +983,7 @@ globalThis.SEED_MENU = [
   {
     "id": "printed-20261116-082",
     "name": "Kadai Paneer",
-    "price": 15.99,
+    "price": 16.99,
     "category": "Vegetarian Curries",
     "description": "Paneer and bell peppers in a savory kadai-style masala.",
     "emoji": "🍛",
@@ -1131,7 +997,7 @@ globalThis.SEED_MENU = [
   {
     "id": "printed-20261116-083",
     "name": "Malai Kofta",
-    "price": 14.99,
+    "price": 15.99,
     "category": "Vegetarian Curries",
     "description": "Soft kofta dumplings in a creamy tomato gravy.",
     "emoji": "🍛",
@@ -1145,7 +1011,7 @@ globalThis.SEED_MENU = [
   {
     "id": "printed-20261116-084",
     "name": "Palak Paneer",
-    "price": 14.99,
+    "price": 15.99,
     "category": "Vegetarian Curries",
     "description": "Paneer cubes in a spinach-based curry.",
     "emoji": "🍛",
@@ -1159,7 +1025,7 @@ globalThis.SEED_MENU = [
   {
     "id": "printed-20261116-085",
     "name": "Paneer Tikka Masala",
-    "price": 14.99,
+    "price": 15.99,
     "category": "Vegetarian Curries",
     "description": "Paneer in spiced tomato-based tikka masala gravy.",
     "emoji": "🍛",
@@ -1173,7 +1039,7 @@ globalThis.SEED_MENU = [
   {
     "id": "printed-20261116-086",
     "name": "Dal Makhani",
-    "price": 14.99,
+    "price": 15.99,
     "category": "Vegetarian Curries",
     "description": "Slow-cooked black lentils and kidney beans in a creamy sauce.",
     "emoji": "🍛",
@@ -1187,7 +1053,7 @@ globalThis.SEED_MENU = [
   {
     "id": "printed-20261116-087",
     "name": "Butter Paneer Masala",
-    "price": 14.99,
+    "price": 15.99,
     "category": "Vegetarian Curries",
     "description": "Paneer cubes in buttery tomato-style sauce.",
     "emoji": "🍛",
@@ -1201,7 +1067,7 @@ globalThis.SEED_MENU = [
   {
     "id": "printed-20261116-088",
     "name": "Mutter Paneer Masala",
-    "price": 14.99,
+    "price": 15.99,
     "category": "Vegetarian Curries",
     "description": "Paneer and green peas in a spiced tomato gravy.",
     "emoji": "🍛",
@@ -1215,7 +1081,7 @@ globalThis.SEED_MENU = [
   {
     "id": "printed-20261116-089",
     "name": "Lamb Biryani",
-    "price": 18.99,
+    "price": 19.99,
     "category": "Hyderabadi Biryani",
     "description": "Fragrant basmati rice layered with lamb and biryani spices.",
     "emoji": "🍚",
@@ -1227,7 +1093,7 @@ globalThis.SEED_MENU = [
   {
     "id": "printed-20261116-090",
     "name": "Goat Dum Biryani",
-    "price": 17.99,
+    "price": 19.99,
     "category": "Hyderabadi Biryani",
     "description": "Goat and aromatic basmati rice cooked in dum style.",
     "emoji": "🍚",
@@ -1251,7 +1117,7 @@ globalThis.SEED_MENU = [
   {
     "id": "printed-20261116-092",
     "name": "Chicken Boneless Biryani",
-    "price": 16.99,
+    "price": 17.99,
     "category": "Hyderabadi Biryani",
     "description": "Fragrant biryani rice with boneless chicken.",
     "emoji": "🍚",
@@ -1273,21 +1139,9 @@ globalThis.SEED_MENU = [
     "detailDescription": "Chicken Dum Biryani is a popular rice dish made with tender chicken pieces marinated in yogurt and spices, then cooked together with basmati rice and aromatic spices. The slow-cooked “dum” method ensures the chicken is infused with all the spices and flavors, making it rich and fragrant."
   },
   {
-    "id": "printed-20261116-094",
-    "name": "Egg Biryani",
-    "price": 15.99,
-    "category": "Hyderabadi Biryani",
-    "description": "Aromatic basmati rice with boiled eggs and spices.",
-    "emoji": "🍚",
-    "tags": [],
-    "available": true,
-    "image": "images/egg-biryani-menu.jpg",
-    "detailDescription": "Egg Biryani is a variation of the classic biryani where boiled eggs are added to a flavorful, spiced rice dish. The eggs are cooked along with basmati rice, spices, and herbs, absorbing the rich flavors of the curry. This dish is aromatic, spiced, and satisfying."
-  },
-  {
     "id": "printed-20261116-095",
     "name": "Vegetarian Dum Biryani",
-    "price": 13.99,
+    "price": 14.99,
     "category": "Hyderabadi Biryani",
     "description": "Vegetables and aromatic rice cooked in dum style.",
     "emoji": "🍚",
@@ -1563,6 +1417,6 @@ globalThis.SEED_MENU = [
     "available": true,
     "image": "images/non-vegetarian-curry.jpg",
     "special": "curry",
-    "detailDescription": "Choose a protein and one of 12 curry sauces. Select a sauce to read more about its flavor and preparation before adding your combination."
+    "detailDescription": "Choose a protein and one of 10 curry sauces. Select a sauce to read more about its flavor and preparation before adding your combination."
   }
 ];

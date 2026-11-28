@@ -1,25 +1,32 @@
 {
-  "printed_rows": 112,
+  "printed_rows": 101,
   "builder": 1,
   "categories": {
-    "Vegetarian Appetizers": 15,
-    "Dosas": 12,
-    "Non-Vegetarian Appetizers": 17,
+    "Vegetarian Appetizers": 14,
+    "Dosas": 9,
+    "Non-Vegetarian Appetizers": 16,
     "Indian Breads": 12,
-    "Wraps": 4,
-    "Indo-Chinese Rice & Noodles": 9,
-    "Vegan Curries": 10,
+    "Wraps": 2,
+    "Indo-Chinese Rice & Noodles": 8,
+    "Vegan Curries": 8,
     "Vegetarian Curries": 9,
-    "Hyderabadi Biryani": 7,
+    "Hyderabadi Biryani": 6,
     "Desserts": 6,
     "Drinks": 11,
     "Non-Vegetarian Curries": 1
   },
-  "price_to_confirm": [
-    "Lamb curry protein"
-  ],
+  "price_to_confirm": [],
   "excluded": [
-    "Chef Special Fried Rice (crossed out)"
-  ],
-  "note": "See README for verification needs."
+    "Chilli Idli",
+    "Chicken Tikka Dosa",
+    "Paneer Tikka Dosa",
+    "Egg Masala Dosa",
+    "Beef Tikka Kabab",
+    "Beef Wrap",
+    "Malai Boti Wrap",
+    "Lemon Rice",
+    "Baingan Bharta",
+    "Baghaar-e-Baingan",
+    "Egg Biryani"
+  ]
 }

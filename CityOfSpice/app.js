@@ -1,5 +1,5 @@
 (()=>{'use strict';
-const KEY='cityofspice_menu_hybrid_20261116_v4', PINKEY='cityofspice_staff_pin_v1', CARTKEY='cityofspice_cart_hybrid_20261116_v4';
+const KEY='cityofspice_menu_hybrid_20261128_v5', PINKEY='cityofspice_staff_pin_v1', CARTKEY='cityofspice_cart_hybrid_20261116_v4';
 const $=id=>document.getElementById(id);const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const money=n=>'$'+(Number(n)||0).toFixed(2);const mkid=()=> 'dish-'+Date.now()+'-'+Math.random().toString(36).slice(2,8);
 let menu=loadMenu(),cart=read(CARTKEY,{}),category='All dishes',term='',authorized=false,adminTab='dishes';
@@ -52,7 +52,7 @@ function menuMatches(dish) {
   if (term) {
     return [
       dish.name, dish.description, dish.detailDescription, dish.category, ...dish.choices,
-      ...dish.tags.filter(tag => tag === 'vegetarian'),
+      ...dish.tags.filter(tag => tag === 'vegetarian' || tag === 'vegan'),
     ].join(' ').toLowerCase().includes(term);
   }
   return category === 'All dishes' || category === dish.category;
@@ -74,7 +74,7 @@ function showMenu() {
   $('resultsInfo').textContent = term
     ? `Showing ${list.length} of ${menu.length} dishes across the full menu`
     : `Showing ${list.length} of ${menu.length} dishes`;
- $('dishGrid').innerHTML=list.map(d=>`<article class="dish-card ${d.available?'':'unavailable'}"><div class="dish-photo">${photo(d)}${d.image?`<button type="button" class="photo-view-label" data-photo="${esc(d.id)}" aria-label="View full photo of ${esc(d.name)}">View photo</button>`:''}${!d.available?'<span class="pill photo-badge">Unavailable</span>':''}</div><div class="dish-content"><h3><button type="button" class="dish-open" data-detail="${esc(d.id)}" aria-label="Read about ${esc(d.name)}">${esc(d.name)}</button></h3><p>${esc(d.description)}</p><div class="tag-row">${d.tags.includes('vegetarian')?'<span class="tag">🥬 vegetarian</span>':''}</div><div class="dish-bottom"><span class="price">${d.special==='curry'?'Choose protein':d.price?money(d.price):'Ask staff'}</span></div></div></article>`).join('');$('empty').classList.toggle('hidden',!!list.length);document.querySelectorAll('[data-detail]').forEach(x=>x.onclick=()=>detail(x.dataset.detail));document.querySelectorAll('[data-photo]').forEach(button=>button.onclick=()=>viewDishPhoto(button.dataset.photo));
+ $('dishGrid').innerHTML=list.map(d=>`<article class="dish-card ${d.available?'':'unavailable'}"><div class="dish-photo">${photo(d)}${d.image?`<button type="button" class="photo-view-label" data-photo="${esc(d.id)}" aria-label="View full photo of ${esc(d.name)}">View photo</button>`:''}${!d.available?'<span class="pill photo-badge">Unavailable</span>':''}</div><div class="dish-content"><h3><button type="button" class="dish-open" data-detail="${esc(d.id)}" aria-label="Read about ${esc(d.name)}">${esc(d.name)}</button></h3><p>${esc(d.description)}</p><div class="tag-row">${d.tags.includes('vegan')?'<span class="tag">🥬 vegan</span>':d.tags.includes('vegetarian')?'<span class="tag">🥬 vegetarian</span>':''}</div><div class="dish-bottom"><span class="price">${d.special==='curry'?'Choose protein':d.price?money(d.price):'Ask staff'}</span></div></div></article>`).join('');$('empty').classList.toggle('hidden',!!list.length);document.querySelectorAll('[data-detail]').forEach(x=>x.onclick=()=>detail(x.dataset.detail));document.querySelectorAll('[data-photo]').forEach(button=>button.onclick=()=>viewDishPhoto(button.dataset.photo));
   renderCartCount();
 }
 function open(content,wide=false){$('dialog').innerHTML=content;$('dialog').classList.toggle('wide',wide);$('modalLayer').classList.remove('hidden');$('modalLayer').setAttribute('aria-hidden','false');$('dialog').querySelectorAll('[data-close]').forEach(b=>b.onclick=close)}
@@ -178,7 +178,7 @@ function detail(id, quantity = 1) {
       <h2>${esc(dish.name)}</h2>
       <p class="dish-description">${esc(dish.detailDescription || dish.description)}</p>
       ${isCurry ? `<p class="dish-serving-note">${CURRY_RICE_NOTE}</p>` : ''}
-      ${dish.tags.includes('vegetarian') ? '<span class="tag dish-detail-tag">Vegetarian</span>' : ''}
+      ${dish.tags.includes('vegan') ? '<span class="tag dish-detail-tag">Vegan</span>' : dish.tags.includes('vegetarian') ? '<span class="tag dish-detail-tag">Vegetarian</span>' : ''}
     </div>
     <div class="detail-visual">${photo(dish)}</div>
     <div class="dish-order">
@@ -212,17 +212,14 @@ function detail(id, quantity = 1) {
 function add(id,quantity=1,bread){const d=menu.find(x=>x.id===id);if(!d||!d.available)return;if(d.special==='curry'){curryBuilder(d,quantity);return;}if(d.special==='choice'){choiceBuilder(d,quantity);return;}if(spiceEnabled(d)){detail(id,quantity);return;}addCartItems(id,quantity,bread);toast(bread?`${d.name} and ${bread.name} added`:`${d.name} added to your list`)}
 function renderCartCount(){const count=Object.values(cart).reduce((a,b)=>a+(Number(b)||0),0);$('cartCount').textContent=count}
 const CURRY_PROTEINS=[
- {name:'Chicken',price:16.99},{name:'Goat',price:18.99},{name:'Beef',price:18.99},
- {name:'Shrimp',price:18.99},{name:'Fish',price:17.99},{name:'Egg',price:16.99},
- {name:'Lamb',price:null}
+ {name:'Lamb',price:19.99},{name:'Goat',price:19.99},{name:'Beef',price:18.99},
+ {name:'Shrimp',price:19.99},{name:'Fish',price:17.99},{name:'Chicken',price:17.99}
 ];
 const CURRY_SAUCE_INFO=[
  {name:'Tikka Masala',description:'A creamy tomato-based masala with warm, aromatic spices.',details:"Tikka Masala is a rich and flavorful curry made with marinated, grilled chicken or other proteins cooked in a creamy tomato-based sauce. The dish has a blend of spices that add heat and depth, making it a popular choice for curry lovers. It pairs well with naan or rice.",heat:'Mild–medium'},
  {name:'Butter Masala',description:'Smooth, buttery tomato gravy with a gentle sweetness.',details:"Butter Masala is a rich and creamy curry made with tomatoes, butter, and cream, and typically cooked with chicken, paneer, or other proteins. The dish is mildly spiced and has a smooth texture, offering a balance of sweet and savory flavors. It is often served with naan or rice.",heat:'Mild'},
  {name:'Dum Ka Masala',description:'Slow-cooked, richly spiced gravy with deep savory flavor.',details:"Dum Ka Masala is a flavorful curry where the ingredients are slow-cooked (dum) in a sealed pot to retain the spices' aroma and flavor. Typically made with meat or vegetables, it is cooked in a spiced gravy of onions, tomatoes, and yogurt, resulting in a tender, aromatic dish.",heat:'Medium'},
  {name:'Korma',description:'A mild, fragrant and creamy sauce with warming spices.',details:"Your choice of protein cooked in a mild, creamy sauce with yogurt, ground nuts, and warming spices such as cardamom, cinnamon, and cloves. The sauce is rich and subtly spiced.",heat:'Mild'},
- {name:'Green Chilli',description:'A lively green-chilli gravy with a bright, peppery kick.',details:"Green Chilli is a spicy and tangy curry made with green chilies, onions, tomatoes, and a blend of spices. The heat from the chilies is balanced by a tangy base of tomatoes, offering a bold and fiery dish. It can be made with meat or vegetables and is often served with rice.",heat:'Hot'},
- {name:'Jalfrezi',description:'A bold masala with peppers, onions and a savory finish.',details:"Jalfrezi is a spicy, stir-fried curry made with meat, vegetables, or paneer. It is cooked in a tangy, flavorful sauce made with bell peppers, onions, tomatoes, and a variety of spices. The dish is known for its balance of heat and tanginess, often served with rice or flatbread.",heat:'Medium'},
  {name:'Rogan Josh',description:'A fragrant, deeply spiced red curry-style gravy.',details:"Rogan Josh is a flavorful, aromatic curry made with tender pieces of meat, typically lamb, cooked in a base of yogurt, tomatoes, and a variety of spices. The dish is known for its rich red color, which comes from Kashmiri red chili powder, and its aromatic flavor profile.",heat:'Medium'},
  {name:'Chettinad',description:'South Indian-style sauce with roasted spices and pepper.',details:"Chettinad is a South Indian dish known for its fiery heat and rich flavors. Made with a variety of meats or vegetables, it is cooked in a spicy, aromatic gravy made with roasted spices, tamarind, and coconut. This curry is bold, flavorful, and often quite hot.",heat:'Medium–hot'},
  {name:'Curry',description:'A classic Indian curry gravy with balanced aromatic spices.',details:"A classic Indian curry with your choice of protein simmered in an onion and tomato gravy. Aromatic spices give the sauce its warm, savory flavor.",heat:'Medium'},
@@ -234,7 +231,7 @@ const CURRY_SAUCES=CURRY_SAUCE_INFO.map(s=>s.name);
 function curryBuilder(d, quantity = 1){
  let selected='Tikka Masala';
  open(`<div class="modal-head"><div><span class="eyebrow dark">NON-VEGETARIAN CURRIES</span><h2 class="modal-title">Discover your curry</h2><p class="muted">${esc(d.detailDescription||d.description)}</p><p>${CURRY_RICE_NOTE}</p></div><button class="close" data-close aria-label="Close">×</button></div>
- <div class="curry-config hybrid-curry"><label class="field">1. Choose your protein<select id="curryProtein">${CURRY_PROTEINS.map(p=>`<option value="${esc(p.name)}" ${p.price===null?'disabled':''}>${esc(p.name)} · ${p.price===null?'Price to confirm':money(p.price)}</option>`).join('')}</select></label>
+ <div class="curry-config hybrid-curry"><label class="field">1. Choose your protein<select id="curryProtein">${CURRY_PROTEINS.map(p=>`<option value="${esc(p.name)}" ${p.name==='Chicken'?'selected':''} ${p.price===null?'disabled':''}>${esc(p.name)} · ${p.price===null?'Price to confirm':money(p.price)}</option>`).join('')}</select></label>
  <div><div class="sauce-title">2. Choose your sauce <span>Tap a card to read its flavor description</span></div><div class="sauce-grid" id="sauceGrid" role="group" aria-label="Curry sauce styles">${CURRY_SAUCE_INFO.map(s=>`<button type="button" class="sauce-tile ${s.name===selected?'selected':''}" data-sauce="${esc(s.name)}" aria-pressed="${s.name===selected}"><span class="sauce-tile-heading"><strong>${esc(s.name)}</strong><span class="sauce-check" aria-hidden="true">${s.name===selected?'✓':''}</span></span><span class="sauce-desc">${esc(s.description)}</span><span class="sauce-heat">${esc(s.heat)}</span></button>`).join('')}</div></div>
  ${spicePicker("currySpice")}${d.available ? curryBreadSuggestions() : ''}
  <div class="curry-summary" aria-live="polite"><div><small>YOUR SELECTED DISH</small><strong id="currySelection"></strong><span class="curry-summary-desc" id="currySelectedDesc"></span></div><div class="curry-summary-price" id="curryPrice"></div></div>
