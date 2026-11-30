@@ -38,13 +38,15 @@ function photo(item,cls=''){return item.image?`<img class="${cls}" src="${item.i
 const SPECIALS_AVAILABILITY = 'Available on select days. Ask us if these are available today.';
 const SPECIALS = [
   { id: 'goat-haleem-special', name: 'Goat Haleem', image: 'images/goat-haleem-special.png',
+    description: 'Slow-cooked goat, cracked wheat, and lentils in a thick, velvety stew.',
     detailDescription: 'A rich, slow-cooked stew made with tender goat meat, cracked wheat, mixed lentils, ghee, and aromatic spices pounded into a thick, velvety texture.',
   },
   { id: 'beef-nihari-special', name: 'Spicy Beef Nihari', image: 'images/beef-nihari-special.png',
+    description: 'Fork-tender beef in a spicy gravy, served with warm naan.',
     detailDescription: 'Slow-cooked beef shank and bone-in cuts simmered in a rich, velvety spice gravy until fork-tender. Finished with julienned ginger, fresh cilantro, green chilies, and a squeeze of lemon. Served with warm naan.',
   },
 ].map(dish => ({
-  ...dish, category: 'Specials', description: SPECIALS_AVAILABILITY,
+  ...dish, category: 'Specials',
   price: 19.99, available: true, tags: [],
 }));
 function findDish(id) {
@@ -94,6 +96,7 @@ function showMenu() {
         </button>
         <div class="dish-content">
           <h3>${esc(dish.name)}</h3>
+          <p>${esc(dish.description)}</p>
           <div class="dish-bottom">
             <span class="price">${money(dish.price)}</span>
             <button type="button" class="btn btn-gold" data-detail="${esc(dish.id)}">Add to dish list</button>
