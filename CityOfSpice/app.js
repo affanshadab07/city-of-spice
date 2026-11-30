@@ -35,14 +35,30 @@ function addCartItems(id, quantity, bread) {
 function addSpiced(d,level,quantity=1,bread){addCartItems('spice|'+d.id+'|'+level,quantity,bread);toast(bread?`${d.name} and ${bread.name} added`:`${d.name} (${level}) added`);}
 function toast(message){const el=$('toast');el.textContent=message;el.classList.remove('hidden');clearTimeout(toast.t);toast.t=setTimeout(()=>el.classList.add('hidden'),3300)}
 function photo(item,cls=''){return item.image?`<img class="${cls}" src="${item.image}" alt="${esc(item.name)}">`:`<span class="placeholder">${esc(item.emoji||'🍽️')}</span>`}
+const SPECIALS_AVAILABILITY = 'Available on select days. Ask us if these are available today.';
+const SPECIALS = [
+  { id: 'goat-haleem-special', name: 'Goat Haleem', image: 'images/goat-haleem-special.png',
+    detailDescription: 'A rich, slow-cooked stew made with tender goat meat, cracked wheat, mixed lentils, ghee, and aromatic spices pounded into a thick, velvety texture.',
+  },
+  { id: 'beef-nihari-special', name: 'Spicy Beef Nihari', image: 'images/beef-nihari-special.png',
+    detailDescription: 'Slow-cooked beef shank and bone-in cuts simmered in a rich, velvety spice gravy until fork-tender. Finished with julienned ginger, fresh cilantro, green chilies, and a squeeze of lemon. Served with warm naan.',
+  },
+].map(dish => ({
+  ...dish, category: 'Specials', description: SPECIALS_AVAILABILITY,
+  price: 19.99, available: true, tags: [],
+}));
+function findDish(id) {
+  return menu.find(dish => dish.id === id) || SPECIALS.find(dish => dish.id === id);
+}
 const CATEGORY_ORDER = [
   'Vegetarian Appetizers', 'Non-Vegetarian Appetizers',
   'Dosas', 'Wraps', 'Vegan Curries', 'Vegetarian Curries', 'Non-Vegetarian Curries',
-  'Hyderabadi Biryani', 'Indo-Chinese Rice & Noodles', 'Indian Breads',
+  'Hyderabadi Biryani', 'Indo-Chinese Rice & Noodles', 'Indian Breads', 'Specials',
   'Desserts', 'Drinks',
 ];
 function categories() {
   const present = new Set(menu.map(dish => dish.category));
+  present.add('Specials');
   const known = CATEGORY_ORDER.filter(name => present.delete(name));
   const afterMains = known.findIndex(name => name === 'Desserts' || name === 'Drinks');
   known.splice(afterMains === -1 ? known.length : afterMains, 0, ...[...present].sort((a, b) => a.localeCompare(b)));
@@ -69,6 +85,31 @@ function showMenu() {
     $('search').value = '';
     showMenu();
   });
+  if (activeCategory === 'Specials') {
+    $('resultsInfo').innerHTML = `<strong class="special-availability">${esc(SPECIALS_AVAILABILITY)}</strong>`;
+    $('dishGrid').innerHTML = SPECIALS.map(dish => `
+      <article class="dish-card special-menu-card">
+        <button class="special-poster" type="button" data-photo="${esc(dish.id)}" aria-label="View full poster for ${esc(dish.name)}">
+          ${photo(dish)}
+        </button>
+        <div class="dish-content">
+          <h3>${esc(dish.name)}</h3>
+          <div class="dish-bottom">
+            <span class="price">${money(dish.price)}</span>
+            <button type="button" class="btn btn-gold" data-detail="${esc(dish.id)}">Add to dish list</button>
+          </div>
+        </div>
+      </article>`).join('');
+    $('empty').classList.add('hidden');
+    $('dishGrid').querySelectorAll('[data-photo]').forEach(button => {
+      button.onclick = () => viewDishPhoto(button.dataset.photo);
+    });
+    $('dishGrid').querySelectorAll('[data-detail]').forEach(button => {
+      button.onclick = () => detail(button.dataset.detail);
+    });
+    renderCartCount();
+    return;
+  }
   const ranks = new Map(orderedCategories.map((name, index) => [name, index]));
   const list = menu.filter(menuMatches).sort((a, b) => ranks.get(a.category) - ranks.get(b.category));
   $('resultsInfo').textContent = term
@@ -80,7 +121,7 @@ function showMenu() {
 function open(content,wide=false){$('dialog').innerHTML=content;$('dialog').classList.toggle('wide',wide);$('modalLayer').classList.remove('hidden');$('modalLayer').setAttribute('aria-hidden','false');$('dialog').querySelectorAll('[data-close]').forEach(b=>b.onclick=close)}
 function close(){$('modalLayer').classList.add('hidden');$('modalLayer').setAttribute('aria-hidden','true');$('dialog').innerHTML=''}$('modalBackdrop').onclick=close;document.addEventListener('keydown',e=>{if(e.key==='Escape')close()});
 function viewDishPhoto(id) {
-  const dish = menu.find(item => item.id === id);
+  const dish = findDish(id);
   if (!dish?.image) return;
   open(`<div class="modal-head"><h2 class="modal-title">${esc(dish.name)}</h2><button class="close" data-close aria-label="Close photo">×</button></div>${photo(dish, 'full-dish-photo')}`, true);
 }
@@ -162,7 +203,7 @@ function wireDishQuantity(container, quantity, onChange = () => {}) {
 }
 
 function detail(id, quantity = 1) {
-  const dish = menu.find(item => item.id === id);
+  const dish = findDish(id);
   if (!dish) return;
   if (dish.special === 'curry') return curryBuilder(dish, quantity);
   if (dish.special === 'choice') return choiceBuilder(dish, quantity);
@@ -177,6 +218,7 @@ function detail(id, quantity = 1) {
     <div class="dish-detail-copy">
       <h2>${esc(dish.name)}</h2>
       <p class="dish-description">${esc(dish.detailDescription || dish.description)}</p>
+      ${dish.category === 'Specials' ? `<p class="dish-serving-note"><strong class="special-availability">${esc(SPECIALS_AVAILABILITY)}</strong></p>` : ''}
       ${isCurry ? `<p class="dish-serving-note">${CURRY_RICE_NOTE}</p>` : ''}
       ${dish.tags.includes('vegan') ? '<span class="tag dish-detail-tag">Vegan</span>' : dish.tags.includes('vegetarian') ? '<span class="tag dish-detail-tag">Vegetarian</span>' : ''}
     </div>
@@ -209,7 +251,7 @@ function detail(id, quantity = 1) {
   };
 }
 
-function add(id,quantity=1,bread){const d=menu.find(x=>x.id===id);if(!d||!d.available)return;if(d.special==='curry'){curryBuilder(d,quantity);return;}if(d.special==='choice'){choiceBuilder(d,quantity);return;}if(spiceEnabled(d)){detail(id,quantity);return;}addCartItems(id,quantity,bread);toast(bread?`${d.name} and ${bread.name} added`:`${d.name} added to your list`)}
+function add(id,quantity=1,bread){const d=findDish(id);if(!d||!d.available)return;if(d.special==='curry'){curryBuilder(d,quantity);return;}if(d.special==='choice'){choiceBuilder(d,quantity);return;}if(spiceEnabled(d)){detail(id,quantity);return;}addCartItems(id,quantity,bread);toast(bread?`${d.name} and ${bread.name} added`:`${d.name} added to your list`)}
 function renderCartCount(){const count=Object.values(cart).reduce((a,b)=>a+(Number(b)||0),0);$('cartCount').textContent=count}
 const CURRY_PROTEINS=[
  {name:'Lamb',price:19.99},{name:'Goat',price:19.99},{name:'Beef',price:18.99},
@@ -257,7 +299,7 @@ function choiceBuilder(d, quantity = 1){
  };
 }
 function resolveCartDish(id){
- const found=menu.find(d=>d.id===id);
+ const found=findDish(id);
  if(found&&found.special!=='curry')return found;
  if(id.startsWith('spice|')){const parts=id.split('|');if(parts.length!==3||!SPICE_LEVELS.includes(parts[2]))return null;const original=menu.find(d=>d.id===parts[1]);if(original&&spiceEnabled(original))return {name:original.name+' · '+parts[2],price:original.price,id,available:original.available};}
  if(id.startsWith('choice|')){const parts=id.split('|');if(parts.length!==3)return null;const original=menu.find(x=>x.id===parts[1]&&x.special==='choice');if(original&&original.choices.includes(parts[2]))return {name:parts[2],price:original.price,id,available:true};}

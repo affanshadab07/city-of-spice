@@ -1,7 +1,7 @@
 importScripts('./data.js');
 
 const CACHE_PREFIX = 'city-of-spice-menu-';
-const CACHE = CACHE_PREFIX + 'v79';
+const CACHE = CACHE_PREFIX + 'v80';
 const HOME = new URL('./', self.registration.scope);
 const LEGACY_HOME = new URL('index.html', HOME);
 const MENU_FILES = ['./styles.css', './data.js', './app.js', './hero-slideshow.js', './manifest.webmanifest'];
@@ -9,6 +9,7 @@ const MENU_PATHS = new Set(MENU_FILES.map(file => new URL(file, HOME).pathname))
 const CORE = [
   HOME.href, ...MENU_FILES,
   './city-of-spice-logo.jpg', './halal-badge.png', './icon.png', './icon-512.png',
+  './images/goat-haleem-special.png', './images/beef-nihari-special.png',
   './images/menu-qr.png', './images/samosa.jpg', './images/tandoori-chicken.jpg', './images/dosa.jpg',
   './images/malai-kofta.jpg', './images/lamb-biryani.jpg', './images/falooda-menu.jpg',
   './images/bullet-naan.jpg', './images/ras-malai.jpg',
